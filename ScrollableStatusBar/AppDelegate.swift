@@ -12,6 +12,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var snapshotService: StatusItemSnapshotService?
     private var discoveredByID: [String: DiscoveredMenuBarItem] = [:]
     private var permissionsWindowController: PermissionsWindowController?
+    private var settingsWindowController: SettingsWindowController?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.accessory)
@@ -42,6 +43,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         ).isEnabled = false
         menu.addItem(.separator())
 
+        let settingsItem = NSMenuItem(
+            title: "Settings…",
+            action: #selector(openSettings),
+            keyEquivalent: ","
+        )
+        settingsItem.target = self
+        menu.addItem(settingsItem)
+
         let permissionsItem = NSMenuItem(
             title: "Permissions…",
             action: #selector(openPermissions),
@@ -70,7 +79,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
-    private func openHiddenBar(anchoredTo button: NSStatusBarButton) {
+    private func syncDiscoveredItems() {
         let discovered = discoveryService.discoverItems()
         discoveredByID = Dictionary(uniqueKeysWithValues: discovered.map { ($0.id, $0) })
 
@@ -88,6 +97,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             )
             nextHiddenOrder += 1
         }
+    }
+
+    private func openHiddenBar(anchoredTo button: NSStatusBarButton) {
+        syncDiscoveredItems()
 
         let hiddenRecords = layoutStore.items(in: .hidden)
         let activeHidden = hiddenRecords.compactMap { discoveredByID[$0.id] }
@@ -118,6 +131,23 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 )
             }
             self.hiddenBarController?.show(anchoredTo: button, items: updatedModels)
+        }
+    }
+
+    @objc private func openSettings() {
+        if settingsWindowController == nil {
+            settingsWindowController = SettingsWindowController(
+                layoutStore: layoutStore,
+                onOpenPermissions: { [weak self] in
+                    self?.openPermissions()
+                },
+                onRefreshDiscovery: { [weak self] in
+                    self?.syncDiscoveredItems()
+                }
+            )
+        }
+        settingsWindowController?.presentWindow { [weak self] in
+            self?.syncDiscoveredItems()
         }
     }
 
