@@ -9,7 +9,7 @@
 ![Platform](https://img.shields.io/badge/platform-macOS%2026%2B%20(arm64)-000000?style=flat-square)
 ![Swift](https://img.shields.io/badge/Swift-6-F05138?style=flat-square)
 ![OpenSpec](https://img.shields.io/badge/OpenSpec-2.5.0-blue?style=flat-square)
-![Status](https://img.shields.io/badge/status-specification-yellow?style=flat-square)
+![Status](https://img.shields.io/badge/status-scaffolded-blue?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)
 
 [Features](#features-mvp) • [Requirements](#requirements) • [Development workflow](#development-workflow) • [Project layout](#project-layout) • [Roadmap](#roadmap)
@@ -22,7 +22,7 @@ On MacBook displays with a camera notch, macOS clips or hides excess status bar 
 
 ## Status
 
-This repository is in the **specification phase**. Product scope and architecture are documented in [PRODUCT.md](./PRODUCT.md), and OpenSpec 2.5.0 is initialized for spec-driven implementation. The Xcode app target has not been generated yet.
+The macOS Xcode project (`ScrollableStatusBar.xcodeproj`) is scaffolded as a menu-bar-only Swift 6 agent (`LSUIElement = true`) with embedded `AppIcon.icns`, unit tests, build/release scripts, and CI. Run `make test`, `make build`, `make run`, or `make dmg` locally. See [PRODUCT.md](./PRODUCT.md) for the full MVP scope and [openspec/changes/](./openspec/changes/) for active OpenSpec changes.
 
 ## Features (MVP)
 
