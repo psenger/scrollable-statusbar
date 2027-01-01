@@ -3,6 +3,7 @@ import AppKit
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
     private var statusBarController: StatusBarController?
+    private var hiddenBarController: HiddenBarPanelController?
     private let layoutStore = MenuBarLayoutStore()
     private let permissionChecker: any PermissionChecking = LivePermissionChecker()
     private let onboardingState = OnboardingState()
@@ -10,6 +11,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.accessory)
+        hiddenBarController = HiddenBarPanelController(
+            onDismiss: { [weak self] in
+                self?.statusBarController?.setExpanded(false)
+            },
+            onItemActivate: { _, _ in
+                // Slice 5 forwards left/right clicks via AXUIElement.
+            }
+        )
         setupStatusBar()
 
         let snapshot = permissionChecker.currentSnapshot()
@@ -45,8 +54,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         quitItem.target = self
         menu.addItem(quitItem)
 
-        statusBarController = StatusBarController(appMenu: menu) { _ in
-            // Slice 4 connects this callback to the floating scrollable hidden bar.
+        statusBarController = StatusBarController(appMenu: menu) { [weak self] isExpanded in
+            guard let self else { return }
+            if isExpanded, let button = self.statusBarController?.toggleButton {
+                let items = self.layoutStore.items(in: .hidden).map { record in
+                    HiddenBarItemViewModel(
+                        id: record.id,
+                        title: record.title,
+                        subtitle: record.bundleIdentifier
+                    )
+                }
+                self.hiddenBarController?.show(anchoredTo: button, items: items)
+            } else {
+                self.hiddenBarController?.hide(notify: false)
+            }
         }
     }
 

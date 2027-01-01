@@ -17,9 +17,13 @@
 		A10000080000000000000001 /* PermissionsWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000090000000000000001 /* PermissionsWindowController.swift */; };
 		A10000090000000000000001 /* MenuBarLayoutStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000A0000000000000001 /* MenuBarLayoutStore.swift */; };
 		A100000A0000000000000001 /* StatusBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000B0000000000000001 /* StatusBarController.swift */; };
+		A100000B0000000000000001 /* HiddenBarGeometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000C0000000000000001 /* HiddenBarGeometry.swift */; };
+		A100000C0000000000000001 /* HiddenBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000D0000000000000001 /* HiddenBarView.swift */; };
+		A100000D0000000000000001 /* HiddenBarPanelController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000E0000000000000001 /* HiddenBarPanelController.swift */; };
 		A20000010000000000000001 /* AppInfoTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000010000000000000001 /* AppInfoTests.swift */; };
 		A20000020000000000000001 /* PermissionsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000020000000000000001 /* PermissionsTests.swift */; };
 		A20000030000000000000001 /* MenuBarLayoutTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000030000000000000001 /* MenuBarLayoutTests.swift */; };
+		A20000040000000000000001 /* HiddenBarGeometryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000040000000000000001 /* HiddenBarGeometryTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -44,9 +48,13 @@
 		B10000090000000000000001 /* PermissionsWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Permissions/PermissionsWindowController.swift; sourceTree = "<group>"; };
 		B100000A0000000000000001 /* MenuBarLayoutStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBar/MenuBarLayoutStore.swift; sourceTree = "<group>"; };
 		B100000B0000000000000001 /* StatusBarController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBar/StatusBarController.swift; sourceTree = "<group>"; };
+		B100000C0000000000000001 /* HiddenBarGeometry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HiddenBar/HiddenBarGeometry.swift; sourceTree = "<group>"; };
+		B100000D0000000000000001 /* HiddenBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HiddenBar/HiddenBarView.swift; sourceTree = "<group>"; };
+		B100000E0000000000000001 /* HiddenBarPanelController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HiddenBar/HiddenBarPanelController.swift; sourceTree = "<group>"; };
 		B20000010000000000000001 /* AppInfoTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppInfoTests.swift; sourceTree = "<group>"; };
 		B20000020000000000000001 /* PermissionsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionsTests.swift; sourceTree = "<group>"; };
 		B20000030000000000000001 /* MenuBarLayoutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarLayoutTests.swift; sourceTree = "<group>"; };
+		B20000040000000000000001 /* HiddenBarGeometryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HiddenBarGeometryTests.swift; sourceTree = "<group>"; };
 		B30000010000000000000001 /* Scrollable StatusBar.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Scrollable StatusBar.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		B30000020000000000000001 /* ScrollableStatusBarTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ScrollableStatusBarTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -91,6 +99,9 @@
 				B10000090000000000000001 /* PermissionsWindowController.swift */,
 				B100000A0000000000000001 /* MenuBarLayoutStore.swift */,
 				B100000B0000000000000001 /* StatusBarController.swift */,
+				B100000C0000000000000001 /* HiddenBarGeometry.swift */,
+				B100000D0000000000000001 /* HiddenBarView.swift */,
+				B100000E0000000000000001 /* HiddenBarPanelController.swift */,
 				B10000050000000000000001 /* Info.plist */,
 			);
 			path = ScrollableStatusBar;
@@ -102,6 +113,7 @@
 				B20000010000000000000001 /* AppInfoTests.swift */,
 				B20000020000000000000001 /* PermissionsTests.swift */,
 				B20000030000000000000001 /* MenuBarLayoutTests.swift */,
+				B20000040000000000000001 /* HiddenBarGeometryTests.swift */,
 			);
 			path = ScrollableStatusBarTests;
 			sourceTree = "<group>";
@@ -231,6 +243,9 @@
 				A10000080000000000000001 /* PermissionsWindowController.swift in Sources */,
 				A10000090000000000000001 /* MenuBarLayoutStore.swift in Sources */,
 				A100000A0000000000000001 /* StatusBarController.swift in Sources */,
+				A100000B0000000000000001 /* HiddenBarGeometry.swift in Sources */,
+				A100000C0000000000000001 /* HiddenBarView.swift in Sources */,
+				A100000D0000000000000001 /* HiddenBarPanelController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -241,6 +256,7 @@
 				A20000010000000000000001 /* AppInfoTests.swift in Sources */,
 				A20000020000000000000001 /* PermissionsTests.swift in Sources */,
 				A20000030000000000000001 /* MenuBarLayoutTests.swift in Sources */,
+				A20000040000000000000001 /* HiddenBarGeometryTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
