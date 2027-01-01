@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <!-- Deep Tahoe obsidian-to-indigo squircle background -->
+    <linearGradient id="iconBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="46%" stop-color="#0b132b"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+
+    <!-- Inner aurora glows -->
+    <radialGradient id="topGlow" cx="76%" cy="20%" r="58%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.48"/>
+      <stop offset="55%" stop-color="#6366f1" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bottomGlow" cx="22%" cy="84%" r="56%">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Squircle rim highlight -->
+    <linearGradient id="rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.52"/>
+      <stop offset="40%" stop-color="#7dd3fc" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0.40"/>
+    </linearGradient>
+
+    <!-- Toggle pill gradient -->
+    <linearGradient id="toggleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+
+    <!-- Frosted glass floating bar -->
+    <linearGradient id="glass" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#cbd5e1" stop-opacity="0.08"/>
+    </linearGradient>
+    <linearGradient id="glassBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.65"/>
+      <stop offset="50%" stop-color="#7dd3fc" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#a78bfa" stop-opacity="0.55"/>
+    </linearGradient>
+
+    <filter id="drop" x="-16%" y="-16%" width="132%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#020617" flood-opacity="0.58"/>
+    </filter>
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="12" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Standard macOS icon squircle inside 1024 canvas (100px margin each side) -->
+    <clipPath id="squircleClip">
+      <rect x="92" y="92" width="840" height="840" rx="188"/>
+    </clipPath>
+  </defs>
+
+  <!-- Subtle outer drop shadow for macOS canvas -->
+  <g filter="url(#drop)">
+    <rect x="92" y="92" width="840" height="840" rx="188" fill="url(#iconBg)"/>
+  </g>
+
+  <g clip-path="url(#squircleClip)">
+    <rect x="92" y="92" width="840" height="840" fill="url(#iconBg)"/>
+    <rect x="92" y="92" width="840" height="840" fill="url(#topGlow)"/>
+    <rect x="92" y="92" width="840" height="840" fill="url(#bottomGlow)"/>
+
+    <!-- Subtle top simulated menu bar band -->
+    <rect x="92" y="92" width="840" height="214" fill="#020617" fill-opacity="0.48"/>
+    <line x1="92" y1="306" x2="932" y2="306" stroke="#ffffff" stroke-opacity="0.14" stroke-width="4"/>
+
+    <!-- Simulated notch silhouette (left-center) -->
+    <path d="M210 92 L454 92 L454 220 Q454 268 406 268 L258 268 Q210 268 210 220 Z" fill="#020617"/>
+    <circle cx="332" cy="184" r="24" fill="#1e293b"/>
+    <circle cx="332" cy="184" r="10" fill="#0f172a"/>
+    <circle cx="327" cy="179" r="4" fill="#38bdf8" fill-opacity="0.8"/>
+
+    <!-- Glowing Toggle Button in upper-right menu bar -->
+    <g transform="translate(520, 148)" filter="url(#softGlow)">
+      <rect width="144" height="106" rx="30" fill="url(#toggleGrad)"/>
+      <path d="M46 42 L72 68 L98 42" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Dotted divider line -->
+    <line x1="704" y1="164" x2="704" y2="238" stroke="#7dd3fc" stroke-opacity="0.72" stroke-width="8" stroke-linecap="round" stroke-dasharray="14,16"/>
+
+    <!-- Minimal visible menu bar indicator dot (clock/battery nod) -->
+    <rect x="748" y="176" width="110" height="50" rx="14" fill="none" stroke="#e2e8f0" stroke-opacity="0.82" stroke-width="9"/>
+    <rect x="763" y="191" width="58" height="20" rx="6" fill="#34d399"/>
+    <rect x="866" y="190" width="12" height="22" rx="4" fill="#e2e8f0" fill-opacity="0.72"/>
+
+    <!-- Connector triangle pointer from toggle button -->
+    <line x1="592" y1="254" x2="592" y2="394" stroke="#7dd3fc" stroke-width="10" stroke-opacity="0.85" stroke-linecap="round"/>
+    <polygon points="558,396 626,396 592,352" fill="#7dd3fc"/>
+
+    <!-- Star Feature: Floating Liquid Glass Scrollable Bar -->
+    <g transform="translate(154, 404)" filter="url(#drop)">
+      <rect width="716" height="260" rx="74" fill="#0f172a" fill-opacity="0.78"/>
+      <rect width="716" height="260" rx="74" fill="url(#glass)" stroke="url(#glassBorder)" stroke-width="6"/>
+
+      <!-- Left scroll chevron -->
+      <path d="M74 102 L44 130 L74 158" fill="none" stroke="#94a3b8" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <!-- 3 bold iconic status tiles inside bar -->
+      <!-- Tile 1: Shield / VPN (emerald) -->
+      <g transform="translate(116, 48)">
+        <rect width="150" height="164" rx="40" fill="#10b981" fill-opacity="0.24" stroke="#34d399" stroke-opacity="0.65" stroke-width="5"/>
+        <path d="M75 36 L112 52 V82 C112 104 97 120 75 129 C53 120 38 104 38 82 V52 Z" fill="#10b981" fill-opacity="0.34" stroke="#6ee7b7" stroke-width="9" stroke-linejoin="round"/>
+        <path d="M58 82 L71 95 L93 70" fill="none" stroke="#ecfdf5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+
+      <!-- Tile 2: Active Pulse / Utility (sky/cyan, hero centered tile) -->
+      <g transform="translate(284, 48)">
+        <rect width="150" height="164" rx="40" fill="#0ea5e9" fill-opacity="0.30" stroke="#7dd3fc" stroke-opacity="0.90" stroke-width="6"/>
+        <polyline points="26,86 46,86 60,44 78,120 94,64 106,86 124,86" fill="none" stroke="#e0f2fe" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+
+      <!-- Tile 3: Focus Moon (violet) -->
+      <g transform="translate(452, 48)">
+        <rect width="150" height="164" rx="40" fill="#8b5cf6" fill-opacity="0.28" stroke="#c4b5fd" stroke-opacity="0.72" stroke-width="5"/>
+        <path d="M98 94 A38 38 0 1 1 62 44 A30 30 0 0 0 98 94 Z" fill="#ede9fe"/>
+      </g>
+
+      <!-- Right scroll chevron -->
+      <path d="M642 102 L672 130 L642 158" fill="none" stroke="#bae6fd" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Prominent horizontal scroll indicator track below bar -->
+    <rect x="292" y="726" width="440" height="32" rx="16" fill="#ffffff" fill-opacity="0.16"/>
+    <rect x="404" y="726" width="208" height="32" rx="16" fill="url(#toggleGrad)"/>
+
+    <!-- Subtle inner specular rim -->
+    <rect x="95" y="95" width="834" height="834" rx="185" fill="none" stroke="url(#rim)" stroke-width="6"/>
+  </g>
+</svg>
