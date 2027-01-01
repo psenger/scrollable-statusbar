@@ -40,12 +40,20 @@ See [PRODUCT.md](./PRODUCT.md) for the full specification and testing plan.
 
 ## Requirements
 
-- **OS:** macOS 26+ (Tahoe)
+- **OS:** macOS 26+ (Tahoe; tested on macOS 27.3.1 `26C91`)
 - **Architecture:** Apple Silicon (`arm64`)
 - **Distribution:** Non-sandboxed macOS app (direct distribution, not Mac App Store)
 - **Permissions:**
   - **Accessibility** (required) — list and click other apps' status bar items
   - **Screen Recording** (optional) — capture live icon images when the hidden bar opens
+
+## Known Platform Constraint: macOS 27 Overflow Chevron (`»`)
+
+On macOS 27 (`26C91`), the unified menu bar is rendered by `com.apple.MenuBarAgent`, which automatically shows a native double-chevron overflow button (`»`, `AXIdentifier: menu-bar-overflow-indicator`) when status bar items run out of horizontal space.
+
+- **No supported off-switch exists:** `MenuBarAgent` exposes no `defaults` key to hide `menu-bar-overflow-indicator` independently, and disabling `MenuBarAgent` / `MenuBarQFA` breaks the menu bar.
+- **Workaround:** Keep the number and width of visible menu bar items small enough that they fit without overflowing. Scrollable StatusBar uses only its toggle and divider items in the menu bar and moves hidden items into a floating, scrollable panel.
+- **Full investigation & decision:** See [ADR-0001: Handling the macOS 27 `MenuBarAgent` Native Overflow Chevron](./docs/adr/0001-macos-27-menubar-agent-overflow.md).
 
 ## Development workflow
 
@@ -67,6 +75,7 @@ Create a new change proposal in your agent session with `/openspec-propose`. Pro
 .
 ├── PRODUCT.md           # Product specification, MVP scope, and v2 roadmap
 ├── README.md            # Project overview and workflow guide
+├── docs/adr/            # Architecture Decision Records (incl. ADR-0001)
 ├── openspec/            # OpenSpec 2.5.0 configuration, specs, and changes
 │   └── config.yaml
 ├── .agents/             # Project-local OpenSpec skills for Antigravity CLI
