@@ -1,0 +1,54 @@
+name: Feature request
+description: Propose a new capability or enhancement for Scrollable StatusBar
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check `PRODUCT.md` before proposing a feature — many Bartender-inspired
+        ideas are already listed on the v2+ roadmap.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem statement
+      description: What problem does this solve for menu bar users?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: Describe how the feature should work from the user's perspective.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Suggested phase
+      options:
+        - MVP (v1)
+        - Future roadmap (v2+)
+        - Unsure
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: List checkable conditions that show the feature is complete.
+      placeholder: |
+        - [ ] Works on notched MacBook displays
+        - [ ] Works when Screen Recording permission is disabled
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Optional notes on other approaches you considered.

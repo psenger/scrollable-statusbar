@@ -1,0 +1,323 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380">
+  <defs>
+    <!-- Deep obsidian Tahoe background gradient -->
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060913"/>
+      <stop offset="48%" stop-color="#0b1121"/>
+      <stop offset="100%" stop-color="#080d1a"/>
+    </linearGradient>
+
+    <!-- Aurora accent glows -->
+    <radialGradient id="glowBlue" cx="72%" cy="28%" r="48%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.30"/>
+      <stop offset="45%" stop-color="#6366f1" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#060913" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowViolet" cx="22%" cy="76%" r="44%">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.22"/>
+      <stop offset="60%" stop-color="#0ea5e9" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#060913" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowCyan" cx="84%" cy="62%" r="28%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#060913" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Text gradient -->
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="65%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#7dd3fc"/>
+    </linearGradient>
+
+    <!-- Liquid Glass surface -->
+    <linearGradient id="glassBar" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#94a3b8" stop-opacity="0.07"/>
+    </linearGradient>
+    <linearGradient id="glassBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.50"/>
+      <stop offset="45%" stop-color="#7dd3fc" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0.35"/>
+    </linearGradient>
+
+    <!-- Active toggle pill -->
+    <linearGradient id="toggleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+
+    <!-- MacBook top bezel -->
+    <linearGradient id="bezel" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0b1220"/>
+    </linearGradient>
+
+    <!-- Screen wallpaper inside laptop preview -->
+    <linearGradient id="screenWall" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#172554"/>
+      <stop offset="45%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+
+    <!-- Subtle edge fade masks for scrollable items -->
+    <linearGradient id="fadeLeft" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0e1628" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#0e1628" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Grid pattern -->
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#94a3b8" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+
+    <!-- Soft drop shadow -->
+    <filter id="shadow" x="-12%" y="-20%" width="124%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#020617" flood-opacity="0.72"/>
+    </filter>
+    <filter id="glowSoft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <clipPath id="screenClip">
+      <rect x="524" y="42" width="632" height="296" rx="18"/>
+    </clipPath>
+    <clipPath id="bannerClip">
+      <rect x="0" y="0" width="1200" height="380" rx="22"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#bannerClip)">
+    <!-- Background -->
+    <rect width="1200" height="380" fill="url(#bg)"/>
+    <rect width="1200" height="380" fill="url(#grid)"/>
+    <rect width="1200" height="380" fill="url(#glowBlue)"/>
+    <rect width="1200" height="380" fill="url(#glowViolet)"/>
+    <rect width="1200" height="380" fill="url(#glowCyan)"/>
+
+    <!-- Left hero text -->
+    <g transform="translate(56, 84)">
+      <!-- Eyebrow pill -->
+      <rect x="0" y="0" width="194" height="28" rx="14" fill="#38bdf8" fill-opacity="0.12" stroke="#38bdf8" stroke-opacity="0.38" stroke-width="1"/>
+      <circle cx="15" cy="14" r="4" fill="#38bdf8"/>
+      <text x="27" y="18.5" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif" font-size="11.5" font-weight="600" letter-spacing="0.6" fill="#bae6fd">MACOS 26 • LIQUID GLASS</text>
+
+      <!-- Main Title -->
+      <text x="0" y="88" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', sans-serif" font-size="52" font-weight="750" letter-spacing="-1.6" fill="url(#titleGrad)">Scrollable</text>
+      <text x="0" y="140" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', sans-serif" font-size="52" font-weight="750" letter-spacing="-1.6" fill="#f8fafc">StatusBar</text>
+
+      <!-- Tagline -->
+      <text x="0" y="178" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif" font-size="16" font-weight="400" fill="#94a3b8">Reclaim your MacBook menu bar from the notch.</text>
+      <text x="0" y="201" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif" font-size="16" font-weight="400" fill="#94a3b8">One click reveals every hidden icon in a scrollable bar.</text>
+
+      <!-- Feature chips -->
+      <g transform="translate(0, 224)" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif" font-size="11.5" font-weight="500" fill="#cbd5e1">
+        <rect x="0" y="0" width="96" height="26" rx="13" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.14"/>
+        <text x="48" y="17" text-anchor="middle">Notch-Safe</text>
+
+        <rect x="106" y="0" width="132" height="26" rx="13" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.14"/>
+        <text x="172" y="17" text-anchor="middle">On-Demand Capture</text>
+
+        <rect x="248" y="0" width="102" height="26" rx="13" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.14"/>
+        <text x="299" y="17" text-anchor="middle">Swift 6 Native</text>
+      </g>
+    </g>
+
+    <!-- Right MacBook display mockup -->
+    <g filter="url(#shadow)">
+      <!-- Outer aluminum frame -->
+      <rect x="514" y="32" width="652" height="316" rx="26" fill="url(#bezel)" stroke="#475569" stroke-opacity="0.65" stroke-width="1.5"/>
+      <!-- Inner screen -->
+      <g clip-path="url(#screenClip)">
+        <rect x="524" y="42" width="632" height="296" fill="url(#screenWall)"/>
+        <!-- Wallpaper abstract orbs -->
+        <ellipse cx="640" cy="250" rx="220" ry="130" fill="#3b82f6" fill-opacity="0.22"/>
+        <ellipse cx="1010" cy="210" rx="240" ry="145" fill="#a855f7" fill-opacity="0.22"/>
+        <ellipse cx="860" cy="120" rx="180" ry="90" fill="#06b6d4" fill-opacity="0.18"/>
+        <path d="M524 270 Q710 190 880 250 T1156 220 L1156 338 L524 338 Z" fill="#0f172a" fill-opacity="0.45"/>
+
+        <!-- macOS Menu Bar -->
+        <rect x="524" y="42" width="632" height="34" fill="#0f172a" fill-opacity="0.58"/>
+        <line x1="524" y1="76" x2="1156" y2="76" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1"/>
+
+        <!-- Left menu bar items -->
+        <g font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif" font-size="12" fill="#e2e8f0">
+          <!-- Minimal Apple-like leaf/circle mark -->
+          <circle cx="547" cy="59" r="5.5" fill="#f8fafc" fill-opacity="0.9"/>
+          <text x="568" y="63" font-weight="700">Finder</text>
+          <text x="618" y="63" fill-opacity="0.72">File</text>
+          <text x="652" y="63" fill-opacity="0.72">Edit</text>
+          <text x="687" y="63" fill-opacity="0.72">View</text>
+        </g>
+
+        <!-- MacBook Pro Camera Notch -->
+        <path d="M776 42 L904 42 L904 61 Q904 71 894 71 L786 71 Q776 71 776 61 Z" fill="#020617"/>
+        <circle cx="840" cy="56" r="4.5" fill="#1e293b"/>
+        <circle cx="840" cy="56" r="2" fill="#0f172a"/>
+        <circle cx="839" cy="55" r="0.8" fill="#38bdf8" fill-opacity="0.7"/>
+
+        <!-- Right Menu Bar Icons (Visible Section) -->
+        <!-- Glowing Toggle Button -->
+        <g transform="translate(920, 47)" filter="url(#glowSoft)">
+          <rect x="0" y="0" width="34" height="24" rx="7" fill="url(#toggleGrad)"/>
+          <path d="M12.5 10.5 L17 15 L21.5 10.5" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+
+        <!-- Visible divider line -->
+        <line x1="964" y1="51" x2="964" y2="67" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="2,2"/>
+
+        <!-- Wi-Fi icon -->
+        <g transform="translate(974, 51)" fill="none" stroke="#e2e8f0" stroke-width="1.7" stroke-linecap="round">
+          <path d="M2 6.5 Q9 0 16 6.5"/>
+          <path d="M5 10 Q9 6 13 10"/>
+          <circle cx="9" cy="13.5" r="1.2" fill="#e2e8f0" stroke="none"/>
+        </g>
+
+        <!-- Battery icon -->
+        <g transform="translate(1002, 52)">
+          <rect x="0" y="2" width="22" height="11" rx="3" fill="none" stroke="#e2e8f0" stroke-width="1.4"/>
+          <rect x="2.5" y="4.2" width="14" height="6.6" rx="1.4" fill="#34d399"/>
+          <rect x="23" y="5" width="2" height="5" rx="0.8" fill="#e2e8f0" fill-opacity="0.7"/>
+        </g>
+
+        <!-- Control Center toggles -->
+        <g transform="translate(1038, 52)" fill="none" stroke="#e2e8f0" stroke-width="1.3">
+          <rect x="0" y="1" width="14" height="5.5" rx="2.7"/>
+          <circle cx="11" cy="3.75" r="1.8" fill="#e2e8f0"/>
+          <rect x="0" y="8.5" width="14" height="5.5" rx="2.7"/>
+          <circle cx="3" cy="11.25" r="1.8" fill="#e2e8f0"/>
+        </g>
+
+        <!-- Clock -->
+        <text x="1142" y="63" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif" font-size="11.8" font-weight="600" fill="#f1f5f9">Fri 15:35</text>
+
+        <!-- Connector stem from toggle button to floating bar -->
+        <path d="M937 71 L937 86" stroke="#38bdf8" stroke-width="1.5" stroke-opacity="0.7"/>
+        <circle cx="937" cy="71" r="2.5" fill="#7dd3fc"/>
+        <polygon points="931,90 943,90 937,83" fill="#38bdf8" fill-opacity="0.45"/>
+
+        <!-- FLOATING SCROLLABLE HIDDEN BAR (Star of the show) -->
+        <g transform="translate(612, 90)">
+          <!-- Bar outer glow -->
+          <rect x="-2" y="-2" width="528" height="72" rx="20" fill="#38bdf8" fill-opacity="0.10"/>
+          <!-- Liquid Glass Bar -->
+          <rect x="0" y="0" width="524" height="68" rx="18" fill="#0f172a" fill-opacity="0.72"/>
+          <rect x="0" y="0" width="524" height="68" rx="18" fill="url(#glassBar)" stroke="url(#glassBorder)" stroke-width="1.5"/>
+
+          <!-- Left Scroll Chevron -->
+          <g transform="translate(12, 19)">
+            <rect x="0" y="0" width="24" height="30" rx="8" fill="#ffffff" fill-opacity="0.08"/>
+            <path d="M14.5 9.5 L9 15 L14.5 20.5" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+
+          <!-- 8 crisp hidden status bar icons inside -->
+          <!-- 1: VPN Shield (emerald) -->
+          <g transform="translate(48, 12)">
+            <rect width="44" height="44" rx="12" fill="#10b981" fill-opacity="0.16" stroke="#34d399" stroke-opacity="0.35"/>
+            <path d="M22 11 L31 15 V22 C31 27.5 27.2 31.5 22 33.5 C16.8 31.5 13 27.5 13 22 V15 Z" fill="#10b981" fill-opacity="0.3" stroke="#6ee7b7" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M18.5 22 L21 24.5 L26 19.5" fill="none" stroke="#ecfdf5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+
+          <!-- 2: CPU / Monitor Wave (sky) -->
+          <g transform="translate(102, 12)">
+            <rect width="44" height="44" rx="12" fill="#0ea5e9" fill-opacity="0.18" stroke="#38bdf8" stroke-opacity="0.4"/>
+            <polyline points="10,24 15,24 18.5,14 23,31 26.5,19 29.5,24 34,24" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+
+          <!-- 3: Audio / Music (pink) -->
+          <g transform="translate(156, 12)">
+            <rect width="44" height="44" rx="12" fill="#ec4899" fill-opacity="0.18" stroke="#f472b6" stroke-opacity="0.4"/>
+            <path d="M17 28 V16 L29 13.5 V25.5" fill="none" stroke="#fbcfe8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="14.5" cy="28" r="2.8" fill="#f472b6"/>
+            <circle cx="26.5" cy="25.5" r="2.8" fill="#f472b6"/>
+          </g>
+
+          <!-- 4: Cloud Sync (indigo) -->
+          <g transform="translate(210, 12)">
+            <rect width="44" height="44" rx="12" fill="#6366f1" fill-opacity="0.18" stroke="#818cf8" stroke-opacity="0.4"/>
+            <path d="M16 28 H29 A4.5 4.5 0 0 0 29 19 A6 6 0 0 0 17.5 17.5 A4.5 4.5 0 0 0 16 28 Z" fill="#818cf8" fill-opacity="0.3" stroke="#c7d2fe" stroke-width="1.6" stroke-linejoin="round"/>
+          </g>
+
+          <!-- 5: Focus Moon (violet, active hovered look) -->
+          <g transform="translate(264, 12)">
+            <rect width="44" height="44" rx="12" fill="#8b5cf6" fill-opacity="0.28" stroke="#c4b5fd" stroke-opacity="0.85" stroke-width="1.5"/>
+            <path d="M26 24.5 A8 8 0 1 1 19.5 14 A6.2 6.2 0 0 0 26 24.5 Z" fill="#ddd6fe"/>
+          </g>
+
+          <!-- 6: Terminal (slate/cyan) -->
+          <g transform="translate(318, 12)">
+            <rect width="44" height="44" rx="12" fill="#14b8a6" fill-opacity="0.16" stroke="#2dd4bf" stroke-opacity="0.38"/>
+            <polyline points="14,17 20,22 14,27" fill="none" stroke="#99f6e4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="22" y1="27" x2="30" y2="27" stroke="#99f6e4" stroke-width="2" stroke-linecap="round"/>
+          </g>
+
+          <!-- 7: Brightness Sun (amber) -->
+          <g transform="translate(372, 12)">
+            <rect width="44" height="44" rx="12" fill="#f59e0b" fill-opacity="0.16" stroke="#fbbf24" stroke-opacity="0.38"/>
+            <circle cx="22" cy="22" r="5" fill="#fde68a"/>
+            <g stroke="#fde68a" stroke-width="1.7" stroke-linecap="round">
+              <line x1="22" y1="12" x2="22" y2="14.5"/>
+              <line x1="22" y1="29.5" x2="22" y2="32"/>
+              <line x1="12" y1="22" x2="14.5" y2="22"/>
+              <line x1="29.5" y1="22" x2="32" y2="22"/>
+              <line x1="15" y1="15" x2="16.8" y2="16.8"/>
+              <line x1="27.2" y1="27.2" x2="29" y2="29"/>
+            </g>
+          </g>
+
+          <!-- 8: Lock / Keychain (rose) -->
+          <g transform="translate(426, 12)">
+            <rect width="44" height="44" rx="12" fill="#f43f5e" fill-opacity="0.16" stroke="#fb7185" stroke-opacity="0.38"/>
+            <rect x="15" y="21" width="14" height="11" rx="2.5" fill="#fb7185" fill-opacity="0.35" stroke="#fecdd3" stroke-width="1.5"/>
+            <path d="M18 21 V18 A4 4 0 0 1 26 18 V21" fill="none" stroke="#fecdd3" stroke-width="1.6"/>
+          </g>
+
+          <!-- Subtle left fade hint removed for crisp icon edges -->
+
+          <!-- Right Scroll Chevron -->
+          <g transform="translate(486, 19)">
+            <rect x="0" y="0" width="24" height="30" rx="8" fill="#38bdf8" fill-opacity="0.18" stroke="#38bdf8" stroke-opacity="0.35"/>
+            <path d="M9.5 9.5 L15 15 L9.5 20.5" fill="none" stroke="#bae6fd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </g>
+
+        <!-- Horizontal scroll track indicator under bar -->
+        <g transform="translate(792, 169)">
+          <rect x="0" y="0" width="164" height="5" rx="2.5" fill="#ffffff" fill-opacity="0.14"/>
+          <rect x="48" y="0" width="68" height="5" rx="2.5" fill="#7dd3fc" fill-opacity="0.85"/>
+        </g>
+
+        <!-- Mini callout annotations inside screen -->
+        <g transform="translate(546, 212)" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif">
+          <rect x="0" y="0" width="276" height="58" rx="14" fill="#0f172a" fill-opacity="0.66" stroke="#ffffff" stroke-opacity="0.14"/>
+          <circle cx="22" cy="29" r="9" fill="#34d399" fill-opacity="0.22" stroke="#34d399" stroke-opacity="0.7"/>
+          <circle cx="22" cy="29" r="3" fill="#34d399"/>
+          <text x="40" y="25" font-size="11.5" font-weight="600" fill="#f1f5f9">Notch-safe anchoring</text>
+          <text x="40" y="42" font-size="10.5" fill="#94a3b8">Tracks NSScreen safe area per display</text>
+        </g>
+
+        <g transform="translate(840, 212)" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif">
+          <rect x="0" y="0" width="268" height="58" rx="14" fill="#0f172a" fill-opacity="0.66" stroke="#ffffff" stroke-opacity="0.14"/>
+          <circle cx="22" cy="29" r="9" fill="#38bdf8" fill-opacity="0.22" stroke="#38bdf8" stroke-opacity="0.7"/>
+          <path d="M18.5 29 H25.5 M23 26 L26 29 L23 32" fill="none" stroke="#7dd3fc" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="40" y="25" font-size="11.5" font-weight="600" fill="#f1f5f9">Left &amp; right-click actions</text>
+          <text x="40" y="42" font-size="10.5" fill="#94a3b8">AXPress / AXShowMenu forwarding</text>
+        </g>
+
+        <!-- Tiny floating purple dot indicator callout -->
+        <g transform="translate(646, 286)" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif">
+          <rect x="0" y="0" width="368" height="28" rx="14" fill="#1e1b4b" fill-opacity="0.76" stroke="#818cf8" stroke-opacity="0.38"/>
+          <circle cx="18" cy="14" r="4" fill="#c084fc"/>
+          <text x="31" y="18" font-size="10.8" font-weight="500" fill="#e2e8f0">Captures snapshots only when open • App-icon fallback</text>
+        </g>
+      </g>
+    </g>
+
+    <!-- Crisp outer border highlight -->
+    <rect x="0.75" y="0.75" width="1198.5" height="378.5" rx="21.25" fill="none" stroke="#ffffff" stroke-opacity="0.10" stroke-width="1.5"/>
+  </g>
+</svg>

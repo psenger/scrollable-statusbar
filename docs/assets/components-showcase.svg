@@ -1,0 +1,265 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070a14"/>
+      <stop offset="50%" stop-color="#0c1222"/>
+      <stop offset="100%" stop-color="#090d1c"/>
+    </linearGradient>
+    <radialGradient id="aura1" cx="15%" cy="15%" r="45%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#070a14" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="aura2" cx="85%" cy="82%" r="48%">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#070a14" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#131c31" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#0d1425" stop-opacity="0.96"/>
+    </linearGradient>
+    <linearGradient id="toggleBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+    <linearGradient id="pillGlass" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#94a3b8" stop-opacity="0.05"/>
+    </linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#94a3b8" fill-opacity="0.12"/>
+    </pattern>
+    <filter id="cardShadow" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#020617" flood-opacity="0.5"/>
+    </filter>
+    <clipPath id="rootClip">
+      <rect width="1200" height="720" rx="22"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#rootClip)">
+    <rect width="1200" height="720" fill="url(#bg)"/>
+    <rect width="1200" height="720" fill="url(#dots)"/>
+    <rect width="1200" height="720" fill="url(#aura1)"/>
+    <rect width="1200" height="720" fill="url(#aura2)"/>
+
+    <!-- Header -->
+    <g transform="translate(48, 36)" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', sans-serif">
+      <text x="0" y="28" font-size="28" font-weight="750" letter-spacing="-0.6" fill="#f8fafc">Components Showcase</text>
+      <text x="0" y="52" font-size="14" fill="#94a3b8">MVP architecture — AppKit menu bar shell paired with SwiftUI floating UI &amp; Settings</text>
+      <rect x="966" y="10" width="138" height="30" rx="15" fill="#38bdf8" fill-opacity="0.12" stroke="#38bdf8" stroke-opacity="0.35"/>
+      <text x="1035" y="29" text-anchor="middle" font-size="11.5" font-weight="600" fill="#bae6fd">4 CORE MODULES</text>
+    </g>
+
+    <!-- ================= CARD 1: Menu Bar Toggle & Divider ================= -->
+    <g transform="translate(48, 114)" filter="url(#cardShadow)">
+      <rect width="538" height="266" rx="18" fill="url(#cardBg)" stroke="#ffffff" stroke-opacity="0.11" stroke-width="1.2"/>
+      <!-- Card Badge -->
+      <rect x="22" y="20" width="76" height="22" rx="11" fill="#38bdf8" fill-opacity="0.14"/>
+      <text x="60" y="34.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="10.5" font-weight="700" fill="#7dd3fc">APPKIT</text>
+      <text x="22" y="66" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif" font-size="19" font-weight="700" fill="#f1f5f9">Toggle button &amp; divider</text>
+      <text x="22" y="86" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="12.5" fill="#94a3b8">Menu-bar-only agent (LSUIElement). Arrow flips when open.</text>
+
+      <!-- Collapsed state strip -->
+      <text x="22" y="122" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="10.5" font-weight="600" letter-spacing="0.6" fill="#64748b">COLLAPSED</text>
+      <rect x="22" y="130" width="494" height="40" rx="10" fill="#090e1a" stroke="#334155" stroke-opacity="0.8"/>
+      <!-- Notch -->
+      <path d="M168 130 L248 130 L248 152 Q248 160 240 160 L176 160 Q168 160 168 152 Z" fill="#020617"/>
+      <circle cx="208" cy="145" r="2.8" fill="#1e293b"/>
+      <!-- Toggle collapsed -->
+      <g transform="translate(270, 138)">
+        <rect width="28" height="24" rx="6" fill="#1e293b" stroke="#475569"/>
+        <path d="M16 7 L11 12 L16 17" fill="none" stroke="#e2e8f0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <!-- Divider -->
+      <line x1="308" y1="140" x2="308" y2="160" stroke="#475569" stroke-width="1.5" stroke-dasharray="2,2"/>
+      <!-- Visible Icons -->
+      <g transform="translate(324, 141)" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="11">
+        <circle cx="10" cy="9" r="5" fill="none" stroke="#cbd5e1" stroke-width="1.4"/>
+        <rect x="34" y="4" width="20" height="10" rx="2.5" fill="none" stroke="#cbd5e1" stroke-width="1.4"/>
+        <rect x="36.5" y="6.2" width="12" height="5.6" rx="1" fill="#34d399"/>
+        <text x="176" y="13" text-anchor="end" font-weight="600" fill="#e2e8f0">15:35</text>
+      </g>
+      <text x="36" y="154" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="11" fill="#64748b">Hidden icons tucked</text>
+
+      <!-- Expanded state strip -->
+      <text x="22" y="196" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="10.5" font-weight="600" letter-spacing="0.6" fill="#38bdf8">EXPANDED</text>
+      <rect x="22" y="204" width="494" height="40" rx="10" fill="#090e1a" stroke="#38bdf8" stroke-opacity="0.45"/>
+      <!-- Notch -->
+      <path d="M168 204 L248 204 L248 226 Q248 234 240 234 L176 234 Q168 234 168 226 Z" fill="#020617"/>
+      <circle cx="208" cy="219" r="2.8" fill="#1e293b"/>
+      <!-- Toggle expanded -->
+      <g transform="translate(270, 212)">
+        <rect width="28" height="24" rx="6" fill="url(#toggleBlue)"/>
+        <path d="M9.5 10 L14 14.5 L18.5 10" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <!-- Active divider -->
+      <line x1="308" y1="214" x2="308" y2="234" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="2,2"/>
+      <!-- Visible icons + drag hint -->
+      <g transform="translate(324, 215)" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="10.5">
+        <rect x="0" y="-2" width="128" height="22" rx="6" fill="#38bdf8" fill-opacity="0.12" stroke="#38bdf8" stroke-opacity="0.3"/>
+        <text x="64" y="13" text-anchor="middle" fill="#bae6fd">⌘ + drag to organize</text>
+        <text x="176" y="13" text-anchor="end" font-size="11" font-weight="600" fill="#e2e8f0">15:35</text>
+      </g>
+      <text x="36" y="228" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="11" fill="#7dd3fc">Bar opens below ↓</text>
+    </g>
+
+    <!-- ================= CARD 2: Floating Scrollable Hidden Bar ================= -->
+    <g transform="translate(614, 114)" filter="url(#cardShadow)">
+      <rect width="538" height="266" rx="18" fill="url(#cardBg)" stroke="#ffffff" stroke-opacity="0.11" stroke-width="1.2"/>
+      <rect x="22" y="20" width="96" height="22" rx="11" fill="#818cf8" fill-opacity="0.16"/>
+      <text x="70" y="34.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="10.5" font-weight="700" fill="#c7d2fe">NSPANEL + UI</text>
+      <text x="22" y="66" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif" font-size="19" font-weight="700" fill="#f1f5f9">Scrollable hidden bar</text>
+      <text x="22" y="86" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="12.5" fill="#94a3b8">Right-aligned below toggle, clamped to screen safe area.</text>
+
+      <!-- Floating bar preview -->
+      <g transform="translate(22, 114)">
+        <rect width="494" height="72" rx="16" fill="#090e1a" stroke="#7dd3fc" stroke-opacity="0.45" stroke-width="1.4"/>
+        <rect width="494" height="72" rx="16" fill="url(#pillGlass)"/>
+
+        <!-- Left chevron -->
+        <rect x="12" y="21" width="22" height="30" rx="7" fill="#ffffff" fill-opacity="0.08"/>
+        <path d="M25 31 L20 36 L25 41" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Icon tiles -->
+        <g transform="translate(46, 15)">
+          <rect width="42" height="42" rx="11" fill="#10b981" fill-opacity="0.18" stroke="#34d399" stroke-opacity="0.4"/>
+          <path d="M21 11 L29 14.5 V20.5 C29 25.5 25.5 29 21 31 C16.5 29 13 25.5 13 20.5 V14.5 Z" fill="none" stroke="#6ee7b7" stroke-width="1.6"/>
+        </g>
+        <g transform="translate(99, 15)">
+          <rect width="42" height="42" rx="11" fill="#0ea5e9" fill-opacity="0.18" stroke="#38bdf8" stroke-opacity="0.4"/>
+          <polyline points="9,23 14,23 17,13 21,29 25,18 28,23 33,23" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g transform="translate(152, 15)">
+          <rect width="42" height="42" rx="11" fill="#ec4899" fill-opacity="0.18" stroke="#f472b6" stroke-opacity="0.4"/>
+          <circle cx="15" cy="26" r="2.8" fill="#f472b6"/>
+          <circle cx="26" cy="23.5" r="2.8" fill="#f472b6"/>
+          <path d="M17.8 26 V15 L28.8 12.5 V23.5" fill="none" stroke="#fbcfe8" stroke-width="1.7" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(205, 15)">
+          <rect width="42" height="42" rx="11" fill="#8b5cf6" fill-opacity="0.28" stroke="#c4b5fd" stroke-opacity="0.9" stroke-width="1.4"/>
+          <path d="M25 23.5 A7.5 7.5 0 1 1 18.5 13.5 A5.8 5.8 0 0 0 25 23.5 Z" fill="#ddd6fe"/>
+        </g>
+        <g transform="translate(258, 15)">
+          <rect width="42" height="42" rx="11" fill="#14b8a6" fill-opacity="0.18" stroke="#2dd4bf" stroke-opacity="0.4"/>
+          <polyline points="13,16 19,21 13,26" fill="none" stroke="#99f6e4" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="21" y1="26" x2="29" y2="26" stroke="#99f6e4" stroke-width="1.8" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(311, 15)">
+          <rect width="42" height="42" rx="11" fill="#f59e0b" fill-opacity="0.18" stroke="#fbbf24" stroke-opacity="0.4"/>
+          <circle cx="21" cy="21" r="5.5" fill="#fde68a"/>
+        </g>
+        <g transform="translate(364, 15)">
+          <rect width="42" height="42" rx="11" fill="#6366f1" fill-opacity="0.18" stroke="#818cf8" stroke-opacity="0.4"/>
+          <path d="M14 26 H27 A4 4 0 0 0 27 18 A5.5 5.5 0 0 0 16.5 16.5 A4 4 0 0 0 14 26 Z" fill="none" stroke="#c7d2fe" stroke-width="1.6"/>
+        </g>
+        <g transform="translate(417, 15)">
+          <rect width="42" height="42" rx="11" fill="#f43f5e" fill-opacity="0.18" stroke="#fb7185" stroke-opacity="0.4"/>
+          <rect x="14" y="20" width="14" height="10" rx="2" fill="none" stroke="#fecdd3" stroke-width="1.5"/>
+          <path d="M17 20 V17 A4 4 0 0 1 25 17 V20" fill="none" stroke="#fecdd3" stroke-width="1.5"/>
+        </g>
+
+        <!-- Right chevron -->
+        <rect x="460" y="21" width="22" height="30" rx="7" fill="#38bdf8" fill-opacity="0.2" stroke="#38bdf8" stroke-opacity="0.4"/>
+        <path d="M469 31 L474 36 L469 41" fill="none" stroke="#bae6fd" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+
+      <!-- Dismissal & scroll pills -->
+      <g transform="translate(22, 206)" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="11" fill="#cbd5e1">
+        <rect x="0" y="0" width="122" height="28" rx="8" fill="#1e293b" stroke="#334155"/>
+        <text x="61" y="18" text-anchor="middle">Trackpad / Wheel</text>
+
+        <rect x="132" y="0" width="108" height="28" rx="8" fill="#1e293b" stroke="#334155"/>
+        <text x="186" y="18" text-anchor="middle">Esc / Outside</text>
+
+        <rect x="250" y="0" width="124" height="28" rx="8" fill="#1e293b" stroke="#334155"/>
+        <text x="312" y="18" text-anchor="middle">Left &amp; Right Click</text>
+
+        <rect x="384" y="0" width="110" height="28" rx="8" fill="#1e293b" stroke="#334155"/>
+        <text x="439" y="18" text-anchor="middle">Multi-Monitor</text>
+      </g>
+    </g>
+
+    <!-- ================= CARD 3: Settings Organizer ================= -->
+    <g transform="translate(48, 408)" filter="url(#cardShadow)">
+      <rect width="538" height="266" rx="18" fill="url(#cardBg)" stroke="#ffffff" stroke-opacity="0.11" stroke-width="1.2"/>
+      <rect x="22" y="20" width="76" height="22" rx="11" fill="#34d399" fill-opacity="0.15"/>
+      <text x="60" y="34.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="10.5" font-weight="700" fill="#6ee7b7">SWIFTUI</text>
+      <text x="22" y="66" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif" font-size="19" font-weight="700" fill="#f1f5f9">Settings organizer</text>
+      <text x="22" y="86" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="12.5" fill="#94a3b8">Drag icons between groups. Saved via Codable UserDefaults.</text>
+
+      <!-- Two-column drag-and-drop list -->
+      <g transform="translate(22, 108)" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif">
+        <!-- Visible Column -->
+        <rect width="234" height="106" rx="12" fill="#090e1a" stroke="#334155"/>
+        <text x="14" y="22" font-size="10.5" font-weight="700" letter-spacing="0.5" fill="#34d399">VISIBLE (3)</text>
+        <rect x="12" y="32" width="210" height="21" rx="6" fill="#1e293b"/>
+        <text x="24" y="46.5" font-size="11.5" fill="#e2e8f0">⋮⋮  Wi-Fi</text>
+        <rect x="12" y="57" width="210" height="21" rx="6" fill="#1e293b"/>
+        <text x="24" y="71.5" font-size="11.5" fill="#e2e8f0">⋮⋮  Battery</text>
+        <rect x="12" y="82" width="210" height="16" rx="5" fill="#1e293b" fill-opacity="0.7"/>
+        <text x="24" y="94" font-size="10.5" fill="#94a3b8">⋮⋮  Control Center</text>
+
+        <!-- Drag arrow between columns -->
+        <path d="M240 160" fill="none"/>
+        <g transform="translate(238, 44)">
+          <path d="M0 9 H18 M13 4 L18 9 L13 14" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+
+        <!-- Hidden Column -->
+        <g transform="translate(260, 0)">
+          <rect width="234" height="106" rx="12" fill="#090e1a" stroke="#38bdf8" stroke-opacity="0.35"/>
+          <text x="14" y="22" font-size="10.5" font-weight="700" letter-spacing="0.5" fill="#7dd3fc">HIDDEN (8)</text>
+          <rect x="12" y="32" width="210" height="21" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-opacity="0.4"/>
+          <text x="24" y="46.5" font-size="11.5" fill="#e2e8f0">⋮⋮  Tailscale VPN</text>
+          <rect x="12" y="57" width="210" height="21" rx="6" fill="#1e293b"/>
+          <text x="24" y="71.5" font-size="11.5" fill="#e2e8f0">⋮⋮  Stats Monitor</text>
+          <rect x="12" y="82" width="210" height="16" rx="5" fill="#1e293b" fill-opacity="0.7"/>
+          <text x="24" y="94" font-size="10.5" fill="#94a3b8">⋮⋮  + 6 more items</text>
+        </g>
+      </g>
+
+      <!-- Launch at login toggle row -->
+      <g transform="translate(22, 224)">
+        <rect width="494" height="28" rx="8" fill="#090e1a" stroke="#334155"/>
+        <text x="14" y="18" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="11.5" fill="#cbd5e1">Start at Login (SMAppService.mainApp)</text>
+        <rect x="444" y="5" width="36" height="18" rx="9" fill="#10b981"/>
+        <circle cx="471" cy="14" r="6.5" fill="#ffffff"/>
+      </g>
+    </g>
+
+    <!-- ================= CARD 4: Permissions & Privacy ================= -->
+    <g transform="translate(614, 408)" filter="url(#cardShadow)">
+      <rect width="538" height="266" rx="18" fill="url(#cardBg)" stroke="#ffffff" stroke-opacity="0.11" stroke-width="1.2"/>
+      <rect x="22" y="20" width="84" height="22" rx="11" fill="#c084fc" fill-opacity="0.16"/>
+      <text x="64" y="34.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="10.5" font-weight="700" fill="#e9d5ff">PRIVACY</text>
+      <text x="22" y="66" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif" font-size="19" font-weight="700" fill="#f1f5f9">Setup &amp; on-demand capture</text>
+      <text x="22" y="86" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="12.5" fill="#94a3b8">Guided onboarding with live status and graceful fallback.</text>
+
+      <!-- Permission Row 1: Accessibility -->
+      <g transform="translate(22, 108)" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif">
+        <rect width="494" height="62" rx="12" fill="#090e1a" stroke="#34d399" stroke-opacity="0.38"/>
+        <circle cx="28" cy="31" r="14" fill="#10b981" fill-opacity="0.2"/>
+        <path d="M22.5 31 L26.5 35 L34 27.5" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="54" y="27" font-size="13" font-weight="700" fill="#f1f5f9">Accessibility</text>
+        <text x="54" y="45" font-size="11.2" fill="#94a3b8">Required • Lists icons &amp; forwards AXPress / AXShowMenu</text>
+        <rect x="404" y="20" width="76" height="22" rx="11" fill="#10b981" fill-opacity="0.18"/>
+        <text x="442" y="34.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6ee7b7">GRANTED</text>
+      </g>
+
+      <!-- Permission Row 2: Screen Recording -->
+      <g transform="translate(22, 182)" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif">
+        <rect width="494" height="62" rx="12" fill="#090e1a" stroke="#f59e0b" stroke-opacity="0.35"/>
+        <circle cx="28" cy="31" r="14" fill="#f59e0b" fill-opacity="0.18"/>
+        <circle cx="28" cy="31" r="5" fill="#fbbf24"/>
+        <text x="54" y="27" font-size="13" font-weight="700" fill="#f1f5f9">Screen Recording</text>
+        <text x="54" y="45" font-size="11.2" fill="#94a3b8">Optional • On-demand snapshot, else app icon fallback</text>
+        <rect x="380" y="20" width="100" height="22" rx="11" fill="#38bdf8" fill-opacity="0.16" stroke="#38bdf8" stroke-opacity="0.35"/>
+        <text x="430" y="34.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#bae6fd">Open Settings</text>
+      </g>
+    </g>
+
+    <!-- Footer subtle caption -->
+    <text x="600" y="700" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="11.5" fill="#475569">Scrollable StatusBar • macOS 26+ (arm64) • Non-sandboxed Swift 6 &amp; OpenSpec 2.5.0</text>
+    <rect x="0.75" y="0.75" width="1198.5" height="718.5" rx="21.25" fill="none" stroke="#ffffff" stroke-opacity="0.09" stroke-width="1.5"/>
+  </g>
+</svg>

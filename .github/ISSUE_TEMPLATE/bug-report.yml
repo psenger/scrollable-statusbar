@@ -1,0 +1,71 @@
+name: Bug report
+description: Report broken behavior, crashes, or UI issues in Scrollable StatusBar
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. For security vulnerabilities, do **not**
+        open a public issue — see `SECURITY.md`.
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the actual behavior clearly.
+      placeholder: Clicking the toggle button did not open the hidden bar.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: Describe what you expected to happen.
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: List the exact steps needed to reproduce the bug.
+      placeholder: |
+        1. Launch Scrollable StatusBar.
+        2. Click the menu bar toggle button.
+        3. Observe ...
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: App version or commit
+      description: Git tag (for example v0.1.0) or commit SHA.
+    validations:
+      required: true
+
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version and display setup
+      description: Include whether you use a notched MacBook display and any external monitors.
+      placeholder: macOS 26.6.2 (arm64), built-in notched display + 1 external 4K monitor
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: permissions
+    attributes:
+      label: Permissions enabled
+      options:
+        - label: Accessibility
+        - label: Screen Recording
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: Optional console output, crash report excerpts, or screenshots.
+      render: text
