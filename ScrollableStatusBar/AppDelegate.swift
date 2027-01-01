@@ -7,16 +7,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private let layoutStore = MenuBarLayoutStore()
     private let permissionChecker: any PermissionChecking = LivePermissionChecker()
     private let onboardingState = OnboardingState()
+    private let discoveryService = MenuBarDiscoveryService()
+    private let clickForwarder = MenuBarClickForwarder()
+    private var snapshotService: StatusItemSnapshotService?
+    private var discoveredByID: [String: DiscoveredMenuBarItem] = [:]
     private var permissionsWindowController: PermissionsWindowController?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.accessory)
+        snapshotService = StatusItemSnapshotService(permissionChecker: permissionChecker)
         hiddenBarController = HiddenBarPanelController(
             onDismiss: { [weak self] in
                 self?.statusBarController?.setExpanded(false)
             },
-            onItemActivate: { _, _ in
-                // Slice 5 forwards left/right clicks via AXUIElement.
+            onItemActivate: { [weak self] item, clickType in
+                guard let self, let discovered = self.discoveredByID[item.id] else { return }
+                self.clickForwarder.forward(clickType, to: discovered)
             }
         )
         setupStatusBar()
@@ -57,17 +63,61 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         statusBarController = StatusBarController(appMenu: menu) { [weak self] isExpanded in
             guard let self else { return }
             if isExpanded, let button = self.statusBarController?.toggleButton {
-                let items = self.layoutStore.items(in: .hidden).map { record in
-                    HiddenBarItemViewModel(
-                        id: record.id,
-                        title: record.title,
-                        subtitle: record.bundleIdentifier
-                    )
-                }
-                self.hiddenBarController?.show(anchoredTo: button, items: items)
+                self.openHiddenBar(anchoredTo: button)
             } else {
                 self.hiddenBarController?.hide(notify: false)
             }
+        }
+    }
+
+    private func openHiddenBar(anchoredTo button: NSStatusBarButton) {
+        let discovered = discoveryService.discoverItems()
+        discoveredByID = Dictionary(uniqueKeysWithValues: discovered.map { ($0.id, $0) })
+
+        let existingRecords = Dictionary(uniqueKeysWithValues: layoutStore.loadItems().map { ($0.id, $0) })
+        var nextHiddenOrder = (layoutStore.items(in: .hidden).map(\.order).max() ?? -1) + 1
+        for item in discovered where existingRecords[item.id] == nil {
+            layoutStore.upsert(
+                MenuBarItemRecord(
+                    id: item.id,
+                    bundleIdentifier: item.bundleIdentifier,
+                    title: item.title,
+                    section: .hidden,
+                    order: nextHiddenOrder
+                )
+            )
+            nextHiddenOrder += 1
+        }
+
+        let hiddenRecords = layoutStore.items(in: .hidden)
+        let activeHidden = hiddenRecords.compactMap { discoveredByID[$0.id] }
+        let placeholderModels = hiddenRecords.map { record in
+            HiddenBarItemViewModel(
+                id: record.id,
+                title: record.title,
+                subtitle: record.bundleIdentifier,
+                image: discoveredByID[record.id].flatMap { snapshotService?.fallbackIcon(for: $0) },
+                isSnapshot: false
+            )
+        }
+
+        hiddenBarController?.show(anchoredTo: button, items: placeholderModels)
+
+        guard let snapshotService, !activeHidden.isEmpty else { return }
+        Task { @MainActor [weak self] in
+            let images = await snapshotService.captureSnapshots(for: activeHidden)
+            guard let self, self.hiddenBarController?.isVisible == true else { return }
+            let updatedModels = hiddenRecords.map { record in
+                let captured = images[record.id]
+                return HiddenBarItemViewModel(
+                    id: record.id,
+                    title: record.title,
+                    subtitle: record.bundleIdentifier,
+                    image: captured?.image,
+                    isSnapshot: captured?.isSnapshot ?? false
+                )
+            }
+            self.hiddenBarController?.show(anchoredTo: button, items: updatedModels)
         }
     }
 

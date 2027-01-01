@@ -20,10 +20,14 @@
 		A100000B0000000000000001 /* HiddenBarGeometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000C0000000000000001 /* HiddenBarGeometry.swift */; };
 		A100000C0000000000000001 /* HiddenBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000D0000000000000001 /* HiddenBarView.swift */; };
 		A100000D0000000000000001 /* HiddenBarPanelController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000E0000000000000001 /* HiddenBarPanelController.swift */; };
+		A100000E0000000000000001 /* MenuBarDiscoveryService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000F0000000000000001 /* MenuBarDiscoveryService.swift */; };
+		A100000F0000000000000001 /* StatusItemSnapshotService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000100000000000000001 /* StatusItemSnapshotService.swift */; };
+		A10000100000000000000001 /* MenuBarClickForwarder.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000110000000000000001 /* MenuBarClickForwarder.swift */; };
 		A20000010000000000000001 /* AppInfoTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000010000000000000001 /* AppInfoTests.swift */; };
 		A20000020000000000000001 /* PermissionsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000020000000000000001 /* PermissionsTests.swift */; };
 		A20000030000000000000001 /* MenuBarLayoutTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000030000000000000001 /* MenuBarLayoutTests.swift */; };
 		A20000040000000000000001 /* HiddenBarGeometryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000040000000000000001 /* HiddenBarGeometryTests.swift */; };
+		A20000050000000000000001 /* MenuBarDiscoveryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000050000000000000001 /* MenuBarDiscoveryTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -51,10 +55,14 @@
 		B100000C0000000000000001 /* HiddenBarGeometry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HiddenBar/HiddenBarGeometry.swift; sourceTree = "<group>"; };
 		B100000D0000000000000001 /* HiddenBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HiddenBar/HiddenBarView.swift; sourceTree = "<group>"; };
 		B100000E0000000000000001 /* HiddenBarPanelController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HiddenBar/HiddenBarPanelController.swift; sourceTree = "<group>"; };
+		B100000F0000000000000001 /* MenuBarDiscoveryService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusItems/MenuBarDiscoveryService.swift; sourceTree = "<group>"; };
+		B10000100000000000000001 /* StatusItemSnapshotService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusItems/StatusItemSnapshotService.swift; sourceTree = "<group>"; };
+		B10000110000000000000001 /* MenuBarClickForwarder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusItems/MenuBarClickForwarder.swift; sourceTree = "<group>"; };
 		B20000010000000000000001 /* AppInfoTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppInfoTests.swift; sourceTree = "<group>"; };
 		B20000020000000000000001 /* PermissionsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionsTests.swift; sourceTree = "<group>"; };
 		B20000030000000000000001 /* MenuBarLayoutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarLayoutTests.swift; sourceTree = "<group>"; };
 		B20000040000000000000001 /* HiddenBarGeometryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HiddenBarGeometryTests.swift; sourceTree = "<group>"; };
+		B20000050000000000000001 /* MenuBarDiscoveryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarDiscoveryTests.swift; sourceTree = "<group>"; };
 		B30000010000000000000001 /* Scrollable StatusBar.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Scrollable StatusBar.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		B30000020000000000000001 /* ScrollableStatusBarTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ScrollableStatusBarTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -102,6 +110,9 @@
 				B100000C0000000000000001 /* HiddenBarGeometry.swift */,
 				B100000D0000000000000001 /* HiddenBarView.swift */,
 				B100000E0000000000000001 /* HiddenBarPanelController.swift */,
+				B100000F0000000000000001 /* MenuBarDiscoveryService.swift */,
+				B10000100000000000000001 /* StatusItemSnapshotService.swift */,
+				B10000110000000000000001 /* MenuBarClickForwarder.swift */,
 				B10000050000000000000001 /* Info.plist */,
 			);
 			path = ScrollableStatusBar;
@@ -114,6 +125,7 @@
 				B20000020000000000000001 /* PermissionsTests.swift */,
 				B20000030000000000000001 /* MenuBarLayoutTests.swift */,
 				B20000040000000000000001 /* HiddenBarGeometryTests.swift */,
+				B20000050000000000000001 /* MenuBarDiscoveryTests.swift */,
 			);
 			path = ScrollableStatusBarTests;
 			sourceTree = "<group>";
@@ -246,6 +258,9 @@
 				A100000B0000000000000001 /* HiddenBarGeometry.swift in Sources */,
 				A100000C0000000000000001 /* HiddenBarView.swift in Sources */,
 				A100000D0000000000000001 /* HiddenBarPanelController.swift in Sources */,
+				A100000E0000000000000001 /* MenuBarDiscoveryService.swift in Sources */,
+				A100000F0000000000000001 /* StatusItemSnapshotService.swift in Sources */,
+				A10000100000000000000001 /* MenuBarClickForwarder.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -257,6 +272,7 @@
 				A20000020000000000000001 /* PermissionsTests.swift in Sources */,
 				A20000030000000000000001 /* MenuBarLayoutTests.swift in Sources */,
 				A20000040000000000000001 /* HiddenBarGeometryTests.swift in Sources */,
+				A20000050000000000000001 /* MenuBarDiscoveryTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
