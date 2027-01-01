@@ -15,8 +15,11 @@
 		A10000060000000000000001 /* OnboardingState.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000070000000000000001 /* OnboardingState.swift */; };
 		A10000070000000000000001 /* PermissionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000080000000000000001 /* PermissionsView.swift */; };
 		A10000080000000000000001 /* PermissionsWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000090000000000000001 /* PermissionsWindowController.swift */; };
+		A10000090000000000000001 /* MenuBarLayoutStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000A0000000000000001 /* MenuBarLayoutStore.swift */; };
+		A100000A0000000000000001 /* StatusBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000B0000000000000001 /* StatusBarController.swift */; };
 		A20000010000000000000001 /* AppInfoTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000010000000000000001 /* AppInfoTests.swift */; };
 		A20000020000000000000001 /* PermissionsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000020000000000000001 /* PermissionsTests.swift */; };
+		A20000030000000000000001 /* MenuBarLayoutTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000030000000000000001 /* MenuBarLayoutTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -39,8 +42,11 @@
 		B10000070000000000000001 /* OnboardingState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Permissions/OnboardingState.swift; sourceTree = "<group>"; };
 		B10000080000000000000001 /* PermissionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Permissions/PermissionsView.swift; sourceTree = "<group>"; };
 		B10000090000000000000001 /* PermissionsWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Permissions/PermissionsWindowController.swift; sourceTree = "<group>"; };
+		B100000A0000000000000001 /* MenuBarLayoutStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBar/MenuBarLayoutStore.swift; sourceTree = "<group>"; };
+		B100000B0000000000000001 /* StatusBarController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBar/StatusBarController.swift; sourceTree = "<group>"; };
 		B20000010000000000000001 /* AppInfoTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppInfoTests.swift; sourceTree = "<group>"; };
 		B20000020000000000000001 /* PermissionsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionsTests.swift; sourceTree = "<group>"; };
+		B20000030000000000000001 /* MenuBarLayoutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarLayoutTests.swift; sourceTree = "<group>"; };
 		B30000010000000000000001 /* Scrollable StatusBar.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Scrollable StatusBar.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		B30000020000000000000001 /* ScrollableStatusBarTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ScrollableStatusBarTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -83,6 +89,8 @@
 				B10000070000000000000001 /* OnboardingState.swift */,
 				B10000080000000000000001 /* PermissionsView.swift */,
 				B10000090000000000000001 /* PermissionsWindowController.swift */,
+				B100000A0000000000000001 /* MenuBarLayoutStore.swift */,
+				B100000B0000000000000001 /* StatusBarController.swift */,
 				B10000050000000000000001 /* Info.plist */,
 			);
 			path = ScrollableStatusBar;
@@ -93,6 +101,7 @@
 			children = (
 				B20000010000000000000001 /* AppInfoTests.swift */,
 				B20000020000000000000001 /* PermissionsTests.swift */,
+				B20000030000000000000001 /* MenuBarLayoutTests.swift */,
 			);
 			path = ScrollableStatusBarTests;
 			sourceTree = "<group>";
@@ -220,6 +229,8 @@
 				A10000060000000000000001 /* OnboardingState.swift in Sources */,
 				A10000070000000000000001 /* PermissionsView.swift in Sources */,
 				A10000080000000000000001 /* PermissionsWindowController.swift in Sources */,
+				A10000090000000000000001 /* MenuBarLayoutStore.swift in Sources */,
+				A100000A0000000000000001 /* StatusBarController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -229,6 +240,7 @@
 			files = (
 				A20000010000000000000001 /* AppInfoTests.swift in Sources */,
 				A20000020000000000000001 /* PermissionsTests.swift in Sources */,
+				A20000030000000000000001 /* MenuBarLayoutTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

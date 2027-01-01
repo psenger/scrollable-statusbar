@@ -2,14 +2,15 @@ import AppKit
 
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
-    private var statusItem: NSStatusItem?
+    private var statusBarController: StatusBarController?
+    private let layoutStore = MenuBarLayoutStore()
     private let permissionChecker: any PermissionChecking = LivePermissionChecker()
     private let onboardingState = OnboardingState()
     private var permissionsWindowController: PermissionsWindowController?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.accessory)
-        setupStatusItem()
+        setupStatusBar()
 
         let snapshot = permissionChecker.currentSnapshot()
         if onboardingState.shouldPresentOnLaunch(snapshot: snapshot) {
@@ -17,16 +18,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
-    private func setupStatusItem() {
-        let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-        if let button = item.button {
-            button.image = NSImage(
-                systemSymbolName: "chevron.left.circle",
-                accessibilityDescription: AppInfo.displayName
-            )
-            button.image?.isTemplate = true
-        }
-
+    private func setupStatusBar() {
         let menu = NSMenu()
         menu.addItem(
             withTitle: AppInfo.displayName,
@@ -53,8 +45,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         quitItem.target = self
         menu.addItem(quitItem)
 
-        item.menu = menu
-        statusItem = item
+        statusBarController = StatusBarController(appMenu: menu) { _ in
+            // Slice 4 connects this callback to the floating scrollable hidden bar.
+        }
     }
 
     @objc private func openPermissions() {
