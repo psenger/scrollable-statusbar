@@ -9,7 +9,7 @@
 ![Platform](https://img.shields.io/badge/platform-macOS%2026%2B%20(arm64)-000000?style=flat-square)
 ![Swift](https://img.shields.io/badge/Swift-6-F05138?style=flat-square)
 ![OpenSpec](https://img.shields.io/badge/OpenSpec-2.5.0-blue?style=flat-square)
-![Status](https://img.shields.io/badge/status-scaffolded-blue?style=flat-square)
+![Status](https://img.shields.io/badge/status-on%20hold%20(WIP)-orange?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)
 
 [Features](#features-mvp) • [Requirements](#requirements) • [Development workflow](#development-workflow) • [Project layout](#project-layout) • [Roadmap](#roadmap)
@@ -18,11 +18,14 @@
 
 ---
 
+> [!WARNING]
+> **On hold / Work in progress — not ready for use.** This repository is an early, unfinished prototype and development is currently paused. It is not recommended for daily use and is not actively maintained right now.
+
 On MacBook displays with a camera notch, macOS clips or hides excess status bar icons. Scrollable StatusBar places a toggle button in the upper-right menu bar that opens a floating, horizontally scrollable bar directly beneath it—keeping every hidden icon visible and clickable without relying on constant background screen recording.
 
 ## Status
 
-The macOS Xcode project (`ScrollableStatusBar.xcodeproj`) is scaffolded as a menu-bar-only Swift 6 agent (`LSUIElement = true`) with embedded `AppIcon.icns`, unit tests, build/release scripts, and CI. Run `make test`, `make build`, `make run`, or `make dmg` locally. See [PRODUCT.md](./PRODUCT.md) for the full MVP scope and [openspec/changes/](./openspec/changes/) for active OpenSpec changes.
+**On hold (early prototype / not ready for use).** The macOS Xcode project (`ScrollableStatusBar.xcodeproj`) is an incomplete work-in-progress menu-bar-only Swift 6 agent (`LSUIElement = true`). Development is paused and the app is not recommended for everyday use. See [PRODUCT.md](./PRODUCT.md) for the original MVP scope and [openspec/changes/](./openspec/changes/) for OpenSpec changes.
 
 ## Features (MVP)
 

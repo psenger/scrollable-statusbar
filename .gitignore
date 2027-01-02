@@ -35,3 +35,6 @@ xcuserdata/
 
 # OpenSpec local personal views (if any)
 .openspec/worksets/
+
+# Claude local state
+.claude/
